@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  /* 深蓝底，避免纯黑大块留空 */
+  --ds-bg: #051018;
+  --ds-panel: rgba(0, 32, 56, 0.58);
+  --ds-cyan: #00f5ff;
+  --ds-cyan-dim: rgba(0, 245, 255, 0.35);
+  --ds-text: #e8fbff;
+  --ds-muted: #7a9ea8;
+}
+
+@theme inline {
+  --color-background: var(--ds-bg);
+  --color-foreground: var(--ds-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* 大屏一屏展示：lg+ 有 .ds-fit-viewport 时禁止页面级滚动；小屏仍允许纵向滚动 */
+@media (min-width: 1024px) {
+  html:has(.ds-fit-viewport),
+  body:has(.ds-fit-viewport) {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+}
+
+body {
+  background: linear-gradient(
+    165deg,
+    #071a28 0%,
+    #051018 35%,
+    #061220 70%,
+    #071828 100%
+  );
+  color: var(--ds-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* 大屏：网格 + 多段光晕填满视口，避免「黑底空洞」 */
+.ds-grid-bg {
+  background-color: #051018;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse 100% 70% at 50% 0%, rgba(0, 120, 180, 0.28), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 80% 60%, rgba(0, 80, 140, 0.22), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 10% 80%, rgba(0, 60, 100, 0.2), transparent 45%),
+    radial-gradient(ellipse 120% 80% at 50% 100%, rgba(0, 90, 130, 0.25), transparent 55%),
+    linear-gradient(180deg, rgba(5, 16, 24, 0.3) 0%, rgba(5, 18, 28, 0.95) 100%);
+  background-size:
+    48px 48px,
+    48px 48px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+}
+
+.ds-panel {
+  background: var(--ds-panel);
+  border: 1px solid var(--ds-cyan-dim);
+  box-shadow:
+    0 0 24px rgba(0, 200, 255, 0.12),
+    inset 0 0 40px rgba(0, 80, 120, 0.08);
+  backdrop-filter: blur(6px);
+  /* 让圆角/斜切真正裁切内容与背景，否则看起来像整块矩形 */
+  overflow: hidden;
+}
+
+/*
+ * 卡片外形：大圆角、偏圆润；仍用四角微差异区分模块，不再使用 clip-path 尖角。
+ */
+.ds-shape-default {
+  border-radius: 0.75rem;
+}
+
+/* 顶栏 KPI */
+.ds-shape-bento-pay {
+  border-radius: 1.25rem 1rem 1.5rem 1.125rem;
+}
+
+.ds-shape-bento-product {
+  border-radius: 1.125rem 1.375rem 1.25rem 1rem;
+}
+
+.ds-shape-bento-member {
+  border-radius: 1rem 1.25rem 1.375rem 1.1rem;
+}
+
+.ds-shape-bento-warehouse {
+  border-radius: 1.1rem 1rem 1.35rem 1.25rem;
+  box-shadow:
+    0 0 0 1px rgba(0, 245, 255, 0.32),
+    0 0 24px rgba(0, 200, 255, 0.12),
+    inset 0 0 40px rgba(0, 80, 120, 0.08);
+}
+
+.ds-shape-bento-overseas {
+  border-radius: 1.35rem 1.15rem 1.2rem 1rem;
+  box-shadow:
+    0 0 0 1px rgba(0, 245, 255, 0.22),
+    0 0 24px rgba(0, 200, 255, 0.12),
+    inset 0 0 40px rgba(0, 80, 120, 0.08);
+}
+
+.ds-shape-bento-collect {
+  border-radius: 1.2rem 1.35rem 1.1rem 1.15rem;
+}
+
+.ds-shape-aside-supplier {
+  border-radius: 1.25rem 1.35rem 1.15rem 1.1rem;
+}
+
+.ds-shape-aside-franchisee {
+  border-radius: 1.2rem 1.15rem 1.3rem 1.2rem;
+}
+
+.ds-shape-aside-brand {
+  border-radius: 1.3rem 1.2rem 1.15rem 1.25rem;
+}
+
+/* 主分析区：更大圆角，略偏「胶囊感」 */
+.ds-shape-main-chart {
+  border-radius: 1.5rem 1.5rem 1.85rem 1.85rem;
+}
+
+.ds-shape-main-map {
+  border-radius: 1.65rem 1.65rem 1.45rem 1.45rem;
+}
+
+.ds-shape-aside-chain {
+  border-radius: 1.35rem 1.2rem 1.4rem 1.25rem;
+}
+
+.ds-shape-aside-store {
+  border-radius: 1.25rem 1.4rem 1.35rem 1.15rem;
+}
+
+/* 整块卡片从栅格「抬起」放大时的变换原点 */
+.ds-hover-panel {
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-hover-panel {
+    transition: none !important;
+  }
+}
+
+.ds-glow-text {
+  text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+}
+
+.ds-ticker {
+  animation: ds-scroll 40s linear infinite;
+}
+
+@keyframes ds-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
